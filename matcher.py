@@ -501,6 +501,7 @@ def search_ytmusic(query):
 
         results.append({
             "source": "YT Music",
+            "thumbnail": (item.get("thumbnails") or [{}])[-1].get("url", ""),
             "artist": artists,
             "title": item.get(
                 "title",

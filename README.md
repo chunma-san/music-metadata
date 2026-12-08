@@ -89,3 +89,11 @@ Third-party APIs, libraries and products remain the work of their respective mai
 - [chunma-san](https://github.com/chunma-san) — Project maintenance and development.
 
 Original contributors retain their authorship and license notices. See the repository history for individual contributions.
+
+## Safe incremental enrichment
+
+The optional enrich.py fills missing artist/title tags from explicit source attributes or an unambiguous Artist - Title filename. It preserves populated identities and existing embedded artwork. It does not move, delete or re-encode audio. Tag rollback records and incremental state are stored in MUSIC_METADATA_STATE, which should be on fast local storage. Per-file locks serialize concurrent enrichment.
+
+Run python enrich.py --library /path/to/music for incremental maintenance. Optional --database /path/to/navidrome.db also checks artwork missing from Navidrome. Artwork lookup requires an exact normalized artist/title match and a duration difference of at most three seconds; ambiguous results stay unchanged. Failed or unmatched lookups are cached for one day. Run python enrich.py --repair-covers /path/to/music --database /path/to/navidrome.db to process artwork only. Search results retain source thumbnail URLs; images are accepted only from known source CDN hosts.
+
+Tests require FFmpeg and the project dependencies: python -m unittest discover -v. Scheduling, monitoring and private deployment settings remain the operator's responsibility.
